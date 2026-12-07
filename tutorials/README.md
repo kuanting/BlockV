@@ -43,9 +43,9 @@ Mean lines per game, 100 games each. Results change a little from run to run.
 | Random placements | 0 | |
 | Tuned heuristic (cross-entropy method, not RL) | 133 | |
 | REINFORCE, linear policy | 89 | |
-| PPO, conv net | 162 | 155 |
+| PPO, conv net | 138 | 151 |
 | Linear TD(0) | 38 | |
-| Deep TD | 561 | 487 |
+| Deep TD | 562 | 520 |
 
 Every reply from the Java server matched the simulator's prediction in both
 notebooks. The simulator and server columns use different random pieces, and
@@ -61,5 +61,5 @@ The section "Make your submission" near the end of each notebook plays the
 student's 100 test games (fixed by student id and course code) and writes
 `submission.csv`, a replay of the commands the agent sent. The grader scores
 that file by replaying it; no model is run. In the saved runs the demo id
-scored 160 (PPO) and 609 (deep TD). See `kaggle/README.md` for how grading
+scored 133 (PPO) and 534 (deep TD). See `kaggle/README.md` for how grading
 works and how to host it.
