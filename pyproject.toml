@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockv-rl"
+version = "0.1.0"
+description = "Reinforcement learning for Block V (Tetris with 5-block pieces): fast simulator, agents, replay scoring"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "numba", "torch", "pillow", "pandas"]
+
+[tool.setuptools]
+packages = ["blockv_rl"]
+
+[tool.setuptools.package-data]
+blockv_rl = ["server/*.jar"]

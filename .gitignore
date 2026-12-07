@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Trained agents and logs. Kept out on purpose: publishing them would hand
+# students a finished agent.
+runs/
+
+# Students' and demo output
+submission.csv
+kaggle/files/
+
+# Older course material, not part of this package
+/HW4_tetris/
+/Final_tetris_RL/
+/.github/
+/best.gif
