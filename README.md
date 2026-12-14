@@ -9,8 +9,8 @@ it, and a way to score homework from replay files.
 
 | Notebook | Method | Open in Colab |
 |---|---|---|
-| `tutorials/01_policy_gradient.ipynb` | REINFORCE, then PPO actor-critic | [open](https://colab.research.google.com/github/OWNER/REPO/blob/main/tutorials/01_policy_gradient.ipynb) |
-| `tutorials/02_td_value.ipynb` | Linear TD(0), then deep TD learning | [open](https://colab.research.google.com/github/OWNER/REPO/blob/main/tutorials/02_td_value.ipynb) |
+| `tutorials/01_policy_gradient.ipynb` | REINFORCE, then PPO actor-critic | [open](https://colab.research.google.com/github/kuanting/BlockV/blob/main/tutorials/01_policy_gradient.ipynb) |
+| `tutorials/02_td_value.ipynb` | Linear TD(0), then deep TD learning | [open](https://colab.research.google.com/github/kuanting/BlockV/blob/main/tutorials/02_td_value.ipynb) |
 
 On Colab, choose a GPU runtime. The first code cell of each notebook installs
 this package, so nothing needs to be uploaded. See `tutorials/README.md`.
