@@ -18,14 +18,14 @@ this package, so nothing needs to be uploaded. See `tutorials/README.md`.
 ## Using the package elsewhere
 
 ```
-pip install git+https://github.com/OWNER/REPO
+pip install git+https://github.com/kuanting/BlockV
 ```
 
 or, to work on the code:
 
 ```
-git clone https://github.com/OWNER/REPO
-cd REPO
+git clone https://github.com/kuanting/BlockV
+cd BlockV
 pip install -e .
 pytest tests          # the server tests need Java 11 or newer
 ```
