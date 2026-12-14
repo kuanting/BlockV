@@ -53,7 +53,12 @@ time limit, and the size limit for a submission file (ours are up to about
    python kaggle/make_competition_files.py --course-code BLOCKV-2026 \
        --roster roster.txt --out kaggle/files
    ```
-2. On Kaggle, create a community competition. Upload `solution.csv` as the
+   Without `--roster` any student id is accepted; add the roster when you
+   have it and upload the new `solution.csv`. The placeholder id `B00000000`
+   used by the sample submission is always accepted.
+2. On Kaggle, create a community competition. The texts for its pages are in
+   `kaggle/pages/` (title, overview, evaluation, data, rules); they assume
+   the course code `BLOCKV-2026`. Upload `solution.csv` as the
    solution file and `sample_submission.csv` as the sample submission. The
    row id column is `game_id`; the `Usage` column splits the 100 games into
    30 public and 70 private.
@@ -80,7 +85,8 @@ Prevented:
 - **Picking lucky games.** The 100 games are fixed by the student id.
 - **Copying a classmate's file.** Under another id the pieces are different;
   a copied replay scores a small fraction of the original (covered by a test).
-- **Ids that are not on the class list.** Rejected by the scorer.
+- **Ids that are not on the class list.** Rejected by the scorer (when a
+  roster is given).
 
 Not prevented by the file alone:
 

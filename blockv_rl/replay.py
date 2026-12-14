@@ -19,7 +19,7 @@ import numpy as np
 
 from . import engine as E
 from .replay_score import (GAMES, MAX_COMMANDS, ParticipantVisibleError,
-                           piece_stream, replay_game, student_seed)
+                           norm_id, piece_stream, replay_game, student_seed)
 
 
 def token(cmd, a, b):
@@ -90,11 +90,11 @@ def score_file(path, course_code, roster=None, max_commands=MAX_COMMANDS,
     of valid student ids.
     """
     rows = read_submission(path)
-    ids = {r["student_id"].strip().upper() for r in rows}
+    ids = {norm_id(r["student_id"]) for r in rows}
     if len(ids) != 1:
         raise ParticipantVisibleError("every row must carry the same student_id")
     student = ids.pop()
-    if roster is not None and student not in {s.strip().upper() for s in roster}:
+    if roster is not None and student not in {norm_id(s) for s in roster}:
         raise ParticipantVisibleError(f"student_id '{student}' is not on the class list")
     base = student_seed(student, course_code)
     played = {}

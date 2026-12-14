@@ -122,3 +122,26 @@ def test_score_file_and_metric(recorded, tmp_path):
         S.score(sol, pd.concat([sub, sub.iloc[:1]]), "game_id")
     with pytest.raises(S.ParticipantVisibleError):
         S.score(sol, sub.drop(columns="commands"), "game_id")
+
+
+def test_metric_as_kaggle_reads_it(tmp_path):
+    """pandas' default reading: an empty roster becomes NaN and an all-digit
+    student id becomes a number without its leading zeros."""
+    import pandas as pd
+    from blockv_rl import replay_score as RS
+
+    sid, code = "00123", "T"
+    sol = tmp_path / "solution.csv"
+    sub = tmp_path / "submission.csv"
+    sol.write_text("game_id,course_code,roster,max_commands\n"
+                   + "".join(f"{g},{code},,100\n" for g in range(3)))
+    sub.write_text("game_id,student_id,commands\n"
+                   + "".join(f"{g},{sid},d d d d\n" for g in range(3)))
+    a = RS.score(pd.read_csv(sol), pd.read_csv(sub), "game_id")
+    b = RS.score(pd.read_csv(sol, dtype=str, keep_default_na=False),
+                 pd.read_csv(sub, dtype={"student_id": str}), "game_id")
+    assert a == b
+    assert RS.student_seed("00123", code) == RS.student_seed(123, code)
+    sol.write_text("game_id,course_code,roster,max_commands\n"
+                   + "".join(f"{g},{code},00123;B1,100\n" for g in range(3)))
+    assert RS.score(pd.read_csv(sol), pd.read_csv(sub), "game_id") == a

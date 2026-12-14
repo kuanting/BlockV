@@ -75,9 +75,16 @@ def piece_stream(seed):
         yield 1 + (z >> 33) % NUM_SHAPES
 
 
+def norm_id(student_id):
+    """Student ids are compared in this form: upper case, no spaces, and an
+    all-digit id without leading zeros (a CSV reader may turn 00123 into 123)."""
+    s = str(student_id).strip().upper()
+    return str(int(s)) if s.isdigit() else s
+
+
 def student_seed(student_id, course_code):
     """First game seed of a student. Game g uses student_seed + g."""
-    text = f"{course_code}:{str(student_id).strip().upper()}"
+    text = f"{course_code}:{norm_id(student_id)}"
     return int.from_bytes(hashlib.sha256(text.encode()).digest()[:6], "big")
 
 
@@ -207,13 +214,14 @@ def score(solution: pd.DataFrame, submission: pd.DataFrame,
     for col in (row_id_column_name, "student_id", "commands"):
         if col not in submission.columns:
             raise ParticipantVisibleError(f"submission has no column '{col}'")
-    ids = {str(s).strip().upper() for s in submission["student_id"]}
+    ids = {norm_id(s) for s in submission["student_id"]}
     if len(ids) != 1:
         raise ParticipantVisibleError(
             "every row must carry the same student_id (your own)")
     student = ids.pop()
-    roster = {s.strip().upper()
-              for s in str(solution["roster"].iloc[0]).split(";") if s.strip()}
+    raw = solution["roster"].iloc[0]         # empty (read as NaN) = no roster
+    roster = set() if pd.isna(raw) else {
+        norm_id(s) for s in str(raw).split(";") if s.strip()}
     if roster and student not in roster:
         raise ParticipantVisibleError(
             f"student_id '{student}' is not on the class list")
