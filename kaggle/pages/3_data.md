@@ -16,9 +16,13 @@ the tutorial notebooks show how to train with it.
 ## The game in brief
 
 - Board: 10 columns, 20 rows.
-- Pieces: Z, S, line of four, T, square, L, mirrored L, line of five, cross,
-  U. Each new piece is one of the ten with equal probability.
+- Pieces: the seven classic pieces and three five-block pieces, shown below.
+  Each new piece is one of the ten with equal probability.
 - You see the current piece and the next piece.
 - Commands: `move`, `rotate`, `drop`. After every command the piece falls one
   row.
 - The game ends when a new piece does not fit.
+
+![Z, S, line, T, square, L and mirrored L](https://raw.githubusercontent.com/kuanting/BlockV/main/docs/pieces_classic.png)
+
+![Line of five, cross and U](https://raw.githubusercontent.com/kuanting/BlockV/main/docs/pieces_five.png)

@@ -2,8 +2,16 @@
 
 Block V is Tetris with extra pieces. The board is 10 columns by 20 rows. There
 are ten pieces: the seven classic four-block pieces, plus three five-block
-pieces (a line of five, a cross and a U). Each piece is drawn uniformly at
-random, and you can see one piece ahead.
+pieces. Each piece is drawn uniformly at random, and you can see one piece
+ahead.
+
+![A trained agent playing Block V](https://raw.githubusercontent.com/kuanting/BlockV/main/docs/demo.gif)
+
+*A trained agent playing on the game server.*
+
+The three five-block pieces are a line of five, a cross and a U:
+
+![Line of five, cross and U](https://raw.githubusercontent.com/kuanting/BlockV/main/docs/pieces_five.png)
 
 Your task is to **train an agent with reinforcement learning** that clears as
 many lines as possible before the board fills up.
