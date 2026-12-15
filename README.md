@@ -1,6 +1,6 @@
 # Block V reinforcement learning
 
-<img src="docs/demo.gif" alt="A trained agent playing Block V" width="200" align="right">
+<img src="docs/demo.gif" alt="A trained agent playing Block V" width="200" style="margin: 20px;" align="right">
 
 Block V is Tetris on a 10 x 20 board with **ten pieces**: the seven classic
 four-block pieces, plus three five-block pieces.
