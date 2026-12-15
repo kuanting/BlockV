@@ -208,7 +208,8 @@ def score(solution: pd.DataFrame, submission: pd.DataFrame,
     """Kaggle metric: mean lines per game (higher is better).
 
     solution:   game_id, course_code, roster (valid student ids joined by
-                ';', the same on every row), max_commands
+                ';', the same on every row; '*' accepts any id),
+                max_commands
     submission: game_id, student_id, commands
     """
     for col in (row_id_column_name, "student_id", "commands"):
@@ -219,8 +220,8 @@ def score(solution: pd.DataFrame, submission: pd.DataFrame,
         raise ParticipantVisibleError(
             "every row must carry the same student_id (your own)")
     student = ids.pop()
-    raw = solution["roster"].iloc[0]         # empty (read as NaN) = no roster
-    roster = set() if pd.isna(raw) else {
+    raw = solution["roster"].iloc[0]         # "*" (or empty) = any id accepted
+    roster = set() if pd.isna(raw) or str(raw).strip() == "*" else {
         norm_id(s) for s in str(raw).split(";") if s.strip()}
     if roster and student not in roster:
         raise ParticipantVisibleError(

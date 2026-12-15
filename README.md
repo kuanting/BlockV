@@ -1,9 +1,32 @@
 # Block V reinforcement learning
 
-Block V is Tetris on a 10 x 20 board with ten pieces: the seven classic
-four-block pieces plus a line of five, a cross and a U. This repository has a
-fast Python copy of the game, two tutorial notebooks that train agents for
-it, and a way to score homework from replay files.
+<img src="docs/demo.gif" alt="A trained agent playing Block V" width="200" align="right">
+
+Block V is Tetris on a 10 x 20 board with **ten pieces**: the seven classic
+four-block pieces, plus three five-block pieces.
+
+This repository has a fast Python copy of the game, two tutorial notebooks
+that train agents for it, and a way to score homework from replay files.
+
+The animation shows an agent trained with deep TD learning (the method of the
+second tutorial, run for longer) playing on the original Java game server.
+
+### The three five-block pieces
+
+<img src="docs/pieces_five.png" alt="Line of five, cross and U" width="456">
+
+A line of five, a cross and a U. They make the game harder than Tetris: the
+cross and the U leave holes unless the surface has the right shape, and the
+line of five needs a well five rows deep to clear five lines at once.
+
+### The seven classic pieces
+
+<img src="docs/pieces_classic.png" alt="Z, S, line, T, square, L and mirrored L" width="528">
+
+Every new piece is one of the ten with equal probability, and the player
+sees one piece ahead.
+
+<br clear="right">
 
 ## Tutorials
 

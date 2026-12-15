@@ -58,8 +58,9 @@ def main():
         w.writerow(["game_id", "course_code", "roster", "max_commands", "Usage"])
         for g in range(GAMES):
             # Spread the public games evenly over the 100.
+            # No cell may be empty: Kaggle rejects null values. "*" = any id.
             public = (g * args.public_games) % GAMES < args.public_games
-            w.writerow([g, args.course_code, ";".join(roster), args.max_commands,
+            w.writerow([g, args.course_code, ";".join(roster) or "*", args.max_commands,
                         "Public" if public else "Private"])
 
     # A sample that scores 0: every piece is dropped where it appears.
